@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JustOneFind – Find the Right Tool, Fast</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --yellow:       #FFD000;
+  --yellow-dark:  #E8BB00;
+  --yellow-light: #FFFBE6;
+  --black:        #0D0D0D;
+  --dark:         #1A1A1A;
+  --grey:         #F6F6F3;
+  --grey2:        #EBEBEB;
+  --text:         #2C2C2C;
+  --muted:        #6B6B6B;
+  --white:        #FFFFFF;
+  --radius:       16px;
+  --shadow-sm:    0 2px 12px rgba(0,0,0,0.07);
+  --shadow-md:    0 8px 32px rgba(0,0,0,0.11);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Open Sans', system-ui, sans-serif;
+  background: var(--white); color: var(--text);
+  line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+
+/* ══ NAV + MEGA MENU ══ */
+nav {
+  position: sticky; top: 0; z-index: 500;
+  background: var(--black);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 6%; height: 66px;
+  border-bottom: 1px solid #1f1f1f;
+}
+.logo { font-family: 'Montserrat', sans-serif; font-size: 1.45rem; font-weight: 800; color: var(--yellow); letter-spacing: -0.5px; cursor:pointer; }
+.logo span { color: var(--white); }
+.nav-links { display: flex; gap: 4px; align-items: center; list-style: none; }
+.nav-item { position: relative; }
+.nav-item > a, .nav-item > button {
+  display: flex; align-items: center; gap: 5px;
+  color: #B0B0B0; font-size: 0.875rem; font-weight: 500;
+  padding: 8px 13px; border-radius: 8px;
+  background: none; border: none; cursor: pointer;
+  font-family: 'Open Sans', sans-serif;
+  transition: color .2s, background .2s; white-space: nowrap;
+}
+.nav-item > a:hover, .nav-item > button:hover,
+.nav-item.open > button, .nav-item.open > a {
+  color: var(--white); background: rgba(255,255,255,0.06);
+}
+.nav-chevron { width:14px; height:14px; opacity:.5; transition: transform .22s; flex-shrink:0; }
+.nav-item.open .nav-chevron { transform: rotate(180deg); opacity:1; }
+.nav-cta {
+  background: var(--yellow) !important; color: var(--black) !important;
+  padding: 9px 20px !important; border-radius: 10px;
+  font-weight: 700 !important; font-size: 0.85rem !important;
+  transition: background .2s, transform .15s;
+}
+.nav-cta:hover { background: var(--yellow-dark) !important; transform: translateY(-1px); }
+
+/* ── Mega panel ── */
+.mega-panel {
+  display: none; position: absolute;
+  top: calc(100% + 12px); left: 50%;
+  transform: translateX(-50%);
+  background: #141414; border: 1px solid #252525;
+  border-radius: 20px;
+  box-shadow: 0 28px 72px rgba(0,0,0,0.6);
+  padding: 24px; min-width: 540px;
+  animation: megaIn .17s ease; z-index: 600;
+}
+.mega-panel.wide   { min-width: 680px; }
+.mega-panel.narrow { min-width: 300px; }
+@keyframes megaIn {
+  from { opacity:0; transform: translateX(-50%) translateY(-10px); }
+  to   { opacity:1; transform: translateX(-50%) translateY(0); }
+}
+.nav-item.open .mega-panel { display: block; }
+
+.mega-label {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: #3a3a3a;
+  margin-bottom: 14px; padding-bottom: 10px;
+  border-bottom: 1px solid #1e1e1e;
+}
+.mega-grid   { display: grid; gap: 6px; }
+.mega-grid-2 { grid-template-columns: 1fr 1fr; }
+.mega-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.mega-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 11px 13px; border-radius: 12px; cursor: pointer;
+  transition: background .17s;
+}
+.mega-item:hover { background: rgba(255,255,255,0.05); }
+.mega-item:hover .mega-item-title { color: var(--yellow); }
+.mega-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.mega-item-title { font-size: 0.875rem; font-weight: 700; color: var(--white); margin-bottom: 2px; transition: color .17s; }
+.mega-item-desc  { font-size: 0.74rem; color: #4a4a4a; line-height: 1.4; }
+
+.mega-featured {
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid #1e1e1e;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.mega-featured-label { font-size: 0.72rem; color: #3a3a3a; font-weight: 600; }
+.mega-featured-link  { font-size: 0.76rem; color: var(--yellow); font-weight: 700; }
+.mega-featured-link:hover { opacity: .75; }
+
+.mega-list { display: flex; flex-direction: column; gap: 2px; }
+.mega-list-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 10px; cursor: pointer;
+  transition: background .17s;
+}
+.mega-list-item:hover { background: rgba(255,255,255,0.05); }
+.mega-list-dot   { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.mega-list-title { font-size: 0.875rem; font-weight: 600; color: #ccc; transition: color .17s; }
+.mega-list-item:hover .mega-list-title { color: var(--white); }
+.mega-list-meta  { font-size: 0.7rem; color: #3a3a3a; margin-left: auto; white-space: nowrap; }
+
+.mega-badge { display: inline-block; font-size: 0.6rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; letter-spacing: 0.04em; text-transform: uppercase; margin-left: 6px; vertical-align: middle; }
+.badge-new  { background: rgba(255,208,0,0.15); color: var(--yellow); }
+.badge-hot  { background: rgba(239,68,68,0.15);  color: #F87171; }
+.badge-free { background: rgba(34,197,94,0.15);  color: #4ADE80; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--black);
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; min-height: 90vh;
+  padding: 0 6%; gap: 48px;
+  position: relative; overflow: hidden;
+}
+.hero::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,208,0,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,208,0,0.035) 1px, transparent 1px);
+  background-size: 48px 48px; pointer-events: none;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 55% 70% at 10% 50%, rgba(255,208,0,0.11) 0%, transparent 65%);
+  pointer-events: none; z-index: 0;
+}
+.hero-left { position: relative; z-index: 2; padding: 80px 0; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,208,0,0.12); border: 1px solid rgba(255,208,0,0.28);
+  color: var(--yellow); padding: 6px 16px; border-radius: 99px;
+  font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2.4rem, 4.5vw, 4rem); font-weight: 800;
+  color: var(--white); line-height: 1.07;
+  letter-spacing: -0.03em; margin-bottom: 20px;
+}
+.hero h1 em { color: var(--yellow); font-style: normal; }
+.hero-sub { color: #909090; font-size: 1.05rem; max-width: 440px; margin-bottom: 36px; line-height: 1.7; }
+.hero-search {
+  display: flex; max-width: 490px; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 0 0 3px var(--yellow), 0 8px 32px rgba(255,208,0,0.14);
+}
+.hero-search input {
+  flex: 1; padding: 16px 20px; border: none; outline: none;
+  font-family: 'Open Sans', sans-serif; font-size: 0.95rem; font-weight: 500;
+  background: #fff; color: var(--black);
+}
+.hero-search input::placeholder { color: #aaa; }
+.hero-search button {
+  padding: 0 26px; background: var(--yellow); border: none;
+  font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.9rem;
+  color: var(--black); cursor: pointer; white-space: nowrap; transition: background .2s;
+}
+.hero-search button:hover { background: var(--yellow-dark); }
+.hero-stats { display: flex; gap: 36px; margin-top: 44px; flex-wrap: wrap; }
+.stat strong {
+  display: block; font-family: 'Montserrat', sans-serif;
+  font-size: 1.9rem; font-weight: 800; color: var(--yellow);
+  letter-spacing: -0.03em; line-height: 1;
+}
+.stat span { font-size: 0.73rem; color: #666; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-top: 4px; display: block; }
+.hero-right {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: center; padding: 60px 0;
+}
+.hero-illo-wrap {
+  width: 100%; max-width: 500px;
+  animation: floatY 5s ease-in-out infinite;
+  filter: drop-shadow(0 30px 60px rgba(255,208,0,0.12));
+}
+@keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+
+/* ── WHY SECTION ── */
+.why-section { padding: 96px 6% 88px; background: var(--white); border-top: 1px solid var(--grey2); }
+.why-header { text-align: center; margin-bottom: 64px; }
+.why-header h2 {
+  font-family: 'Montserrat', sans-serif; font-size: clamp(1.75rem, 3vw, 2.6rem);
+  font-weight: 800; color: var(--black); letter-spacing: -0.03em;
+  margin-bottom: 14px; line-height: 1.15;
+}
+.why-header p { color: var(--muted); font-size: 1rem; max-width: 480px; margin: 0 auto; }
+.why-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 40px; max-width: 1080px; margin: 0 auto; }
+.why-card { text-align: center; }
+.why-illo-box {
+  width: 200px; height: 200px; margin: 0 auto 28px;
+  border-radius: 28px; display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.why-card h3 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--black); margin-bottom: 10px; letter-spacing: -0.02em; }
+.why-card p { font-size: 0.92rem; color: var(--muted); line-height: 1.7; max-width: 250px; margin: 0 auto; }
+
+/* ── CATEGORIES ── */
+.section { padding: 80px 6%; }
+.section-bg { background: var(--grey); }
+.section-header { text-align: center; margin-bottom: 48px; }
+.section-header h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; color: var(--black); letter-spacing: -0.03em; margin-bottom: 10px; }
+.section-header p { color: var(--muted); font-size: 0.97rem; }
+.tag { display: inline-block; background: var(--yellow); color: var(--black); padding: 2px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; }
+
+/* Carousel wrapper — shows exactly 3 cards, rest peek from right */
+.cats-carousel-outer {
+  position: relative;
+}
+.cats-carousel-outer::after {
+  content: '';
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: 80px;
+  background: linear-gradient(to right, transparent, var(--grey));
+  pointer-events: none; z-index: 2;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.cats-carousel {
+  display: flex; gap: 16px;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; padding-bottom: 8px;
+  cursor: grab;
+}
+.cats-carousel:active { cursor: grabbing; }
+.cats-carousel::-webkit-scrollbar { display: none; }
+
+.cat-card {
+  flex: 0 0 calc((100% - 32px) / 3);
+  min-width: 180px;
+  background: var(--white);
+  border-radius: 20px;
+  padding: 32px 20px 24px;
+  text-align: center;
+  border: 1.5px solid var(--grey2);
+  cursor: pointer;
+  scroll-snap-align: start;
+  position: relative;
+  overflow: hidden;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+/* Accent bar top */
+.cat-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--yellow), #ffe566);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease;
+}
+.cat-card:hover::before { transform: scaleX(1); }
+.cat-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--yellow);
+  box-shadow: 0 12px 40px rgba(255,208,0,0.15), 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.cat-icon-wrap {
+  width: 68px; height: 68px; border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 18px; font-size: 2rem;
+  transition: transform .25s, box-shadow .25s;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+.cat-card:hover .cat-icon-wrap {
+  transform: scale(1.12) rotate(-4deg);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+.cat-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem; font-weight: 700;
+  color: var(--black); line-height: 1.3; margin-bottom: 6px;
+  transition: color .2s;
+}
+.cat-card:hover h3 { color: var(--black); }
+
+.cat-card p {
+  font-size: 0.74rem; color: var(--muted);
+  font-weight: 500;
+}
+
+.cat-arrow {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.75rem; color: var(--black); font-weight: 700;
+  margin-top: 14px;
+  background: var(--yellow);
+  padding: 5px 14px; border-radius: 99px;
+  opacity: 0; transform: translateY(4px);
+  transition: opacity .25s, transform .25s;
+  font-family: 'Montserrat', sans-serif;
+}
+.cat-card:hover .cat-arrow { opacity: 1; transform: translateY(0); }
+
+/* Scroll nav buttons */
+.cats-nav { display: flex; justify-content: center; gap: 10px; margin-top: 24px; }
+.cats-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1.5px solid var(--grey2); background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1rem; transition: all .2s;
+  color: var(--black);
+}
+.cats-btn:hover { background: var(--yellow); border-color: var(--yellow); }
+.cats-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* ── TOOL CARDS ── */
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.tool-card {
+  background: var(--white); border-radius: 20px; overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  border: 1.5px solid var(--grey2);
+  display: flex; flex-direction: column;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+  position: relative;
+}
+.tool-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.12); border-color: var(--yellow); }
+
+/* Coloured accent stripe at top */
+.tool-card-stripe {
+  height: 5px; width: 100%;
+  background: linear-gradient(90deg, var(--yellow), #ffe566);
+}
+
+.tool-card-body { padding: 24px 24px 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+
+/* Editor badge */
+.tool-editor-badge {
+  position: absolute; top: 18px; right: 18px;
+  background: var(--yellow); color: var(--black);
+  font-size: 0.65rem; font-weight: 800; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 3px 9px; border-radius: 99px;
+}
+
+.tool-top { display: flex; align-items: center; gap: 14px; }
+.tool-logo {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; font-weight: 800;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--black); flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+.tool-name { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--black); }
+.tool-category {
+  display: inline-block; margin-top: 4px;
+  font-size: 0.7rem; font-weight: 600; color: var(--muted);
+  background: var(--grey); padding: 2px 8px; border-radius: 5px;
+}
+
+/* Score row */
+.rating-row { display: flex; align-items: center; gap: 10px; }
+.score-pill {
+  background: var(--black); color: var(--yellow);
+  font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1rem;
+  padding: 4px 12px; border-radius: 8px; flex-shrink: 0;
+}
+.stars { color: var(--yellow); font-size: 0.85rem; letter-spacing: 2px; }
+.reviews-ct { font-size: 0.73rem; color: var(--muted); }
+
+.tool-desc { font-size: 0.875rem; color: var(--text); line-height: 1.65; }
+
+/* Feature pills */
+.tool-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tool-tag {
+  background: var(--grey); color: var(--text);
+  padding: 4px 11px; border-radius: 99px;
+  font-size: 0.71rem; font-weight: 600;
+  border: 1px solid var(--grey2);
+  transition: background .18s, border-color .18s;
+}
+.tool-card:hover .tool-tag { background: var(--yellow-light); border-color: rgba(255,208,0,0.4); color: #5a4a00; }
+
+/* Footer */
+.tool-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px 20px; border-top: 1px solid var(--grey2);
+  margin-top: auto;
+}
+.price-wrap {}
+.price-free {
+  display: inline-block; background: rgba(34,197,94,0.12);
+  color: #15803d; font-size: 0.68rem; font-weight: 700;
+  padding: 2px 8px; border-radius: 5px; margin-bottom: 2px;
+}
+.price { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.95rem; color: var(--black); }
+.price span { font-weight: 500; color: var(--muted); font-size: 0.76rem; }
+.view-btn {
+  background: var(--yellow); color: var(--black);
+  padding: 9px 20px; border-radius: 10px;
+  font-size: 0.82rem; font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  transition: background .2s, transform .15s;
+  white-space: nowrap;
+}
+.view-btn:hover { background: var(--yellow-dark); transform: scale(1.03); }
+
+/* ── HOW IT WORKS ── */
+.how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px; }
+.how-step { text-align: center; }
+.step-num { width: 54px; height: 54px; border-radius: 50%; background: var(--yellow); color: var(--black); font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; box-shadow: 0 4px 20px rgba(255,208,0,0.3); }
+.how-step h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 8px; color: var(--black); }
+.how-step p { font-size: 0.875rem; color: var(--muted); }
+
+/* ── CTA ── */
+.cta-strip {
+  background: var(--yellow); padding: 72px 6%; text-align: center;
+  position: relative;
+}
+.cta-strip h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 800; color: var(--black); letter-spacing: -0.03em; margin-bottom: 14px; }
+.cta-strip p { color: #5a4a00; font-size: 1rem; margin-bottom: 30px; }
+.cta-btn { display: inline-block; background: var(--black); color: var(--yellow); padding: 15px 40px; border-radius: 12px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1rem; transition: background .2s, transform .15s; }
+.cta-btn:hover { background: #2a2a2a; transform: translateY(-2px); }
+
+footer {
+  background: #111;
+  color: #888;
+  padding: 0 6% 32px;
+  font-family: 'Open Sans', sans-serif;
+  position: relative;
+}
+footer::before { display: none; }
+.footer-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 48px 0 40px;
+  border-bottom: 1px solid #1d1d1d;
+  flex-wrap: wrap;
+}
+
+/* Big wordmark left */
+.footer-brand-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 0;
+}
+.footer-brand-name em {
+  color: var(--yellow);
+  font-style: normal;
+}
+
+/* Nav links middle */
+.footer-links-group {
+  display: flex;
+  gap: 64px;
+  flex-wrap: wrap;
+}
+.footer-links-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.footer-links-col a {
+  color: #999;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color .2s;
+  white-space: nowrap;
+}
+.footer-links-col a:hover { color: var(--white); }
+
+/* Social icons right */
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+.footer-social-icon {
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  color: #666;
+  transition: color .2s;
+}
+.footer-social-icon:hover { color: var(--white); }
+.footer-social-icon svg { width: 22px; height: 22px; fill: currentColor; }
+
+/* Bottom bar */
+.footer-bottom {
+  padding-top: 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+  font-size: 0.8rem; color: #3a3a3a;
+}
+.footer-bottom a { color: #3a3a3a; transition: color .2s; }
+.footer-bottom a:hover { color: var(--yellow); }
+
+/* ══════════════════════════════
+   MOBILE NAV — HAMBURGER
+══════════════════════════════ */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  z-index: 600;
+}
+.hamburger span {
+  display: block;
+  width: 24px; height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: transform .3s, opacity .3s, background .2s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile drawer */
+.mobile-drawer {
+  display: none;
+  position: fixed;
+  top: 64px; left: 0; right: 0; bottom: 0;
+  background: #0D0D0D;
+  z-index: 400;
+  overflow-y: auto;
+  padding: 16px 0 40px;
+  transform: translateX(100%);
+  transition: transform .3s ease;
+}
+.mobile-drawer.open { transform: translateX(0); }
+
+.mobile-nav-item {}
+.mobile-nav-btn {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; padding: 16px 24px;
+  background: none; border: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem; font-weight: 700; color: #fff;
+  cursor: pointer; border-bottom: 1px solid #1a1a1a;
+  text-align: left;
+}
+.mobile-nav-btn svg { width: 16px; height: 16px; transition: transform .25s; }
+.mobile-nav-btn.open svg { transform: rotate(180deg); }
+
+.mobile-submenu {
+  display: none;
+  background: #141414;
+  border-bottom: 1px solid #1a1a1a;
+  padding: 8px 0;
+}
+.mobile-submenu.open { display: block; }
+.mobile-sub-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 32px;
+  font-size: 0.875rem; color: #aaa;
+  border-bottom: 1px solid #1a1a1a;
+  transition: background .2s;
+}
+.mobile-sub-item:last-child { border-bottom: none; }
+.mobile-sub-item:hover { background: rgba(255,208,0,0.05); color: #fff; }
+.mobile-sub-icon { font-size: 1.1rem; }
+.mobile-sub-text strong { display: block; color: #ddd; font-weight: 600; font-size: 0.875rem; }
+.mobile-sub-text span { font-size: 0.75rem; color: #555; }
+
+.mobile-cta {
+  margin: 20px 24px 0;
+  display: block; text-align: center;
+  background: var(--yellow); color: var(--black);
+  padding: 14px; border-radius: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800; font-size: 0.95rem;
+}
+
+/* ══════════════════════════════
+   RESPONSIVE BREAKPOINTS
+══════════════════════════════ */
+
+/* ── Tablet (≤960px) ── */
+@media (max-width: 960px) {
+  /* Hero */
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    text-align: center;
+    padding: 0 5%;
+  }
+  .hero-left { padding: 60px 0 20px; }
+  .hero-sub { margin: 0 auto 28px; max-width: 520px; }
+  .hero-search { margin: 0 auto; max-width: 100%; }
+  .hero-stats { justify-content: center; }
+  .hero-right { padding: 0 0 52px; }
+  .hero-illo-wrap { max-width: 420px; margin: 0 auto; }
+
+  /* Why section */
+  .why-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .why-section { padding: 64px 5%; }
+
+  /* Categories carousel — 2 visible */
+  .cat-card { flex: 0 0 calc((100% - 16px) / 2); }
+
+  /* Tool cards */
+  .tools-grid { grid-template-columns: 1fr 1fr; }
+
+  /* How grid */
+  .how-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+
+  /* Footer */
+  .footer-inner { flex-direction: column; gap: 32px; padding: 40px 0 32px; }
+  .footer-links-group { gap: 32px; }
+}
+
+/* ── Mobile (≤720px) ── */
+@media (max-width: 720px) {
+  /* Nav */
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .mobile-drawer { display: block; }
+  .mega-panel { display: none !important; }
+
+  /* Hero */
+  .hero { padding: 0 5%; gap: 0; }
+  .hero-left { padding: 44px 0 16px; }
+  .hero h1 { font-size: clamp(1.8rem, 7vw, 2.8rem); }
+  .hero-sub { font-size: 0.93rem; }
+  .hero-stats { gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .stat strong { font-size: 1.5rem; }
+  .hero-right { padding: 0 0 44px; }
+
+  /* Why */
+  .why-section { padding: 56px 5%; }
+  .why-grid { grid-template-columns: 1fr; gap: 40px; }
+  .why-header h2 { font-size: 1.5rem; }
+  .why-card { max-width: 400px; margin: 0 auto; }
+
+  /* Categories */
+  .cat-card { flex: 0 0 72%; }
+  .cats-carousel-outer::after { width: 48px; }
+
+  /* Tools */
+  .tools-grid { grid-template-columns: 1fr; }
+
+  /* How */
+  .how-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  /* Sections padding */
+  .section { padding: 56px 5%; }
+  .cta-strip { padding: 56px 5%; }
+
+  /* Footer */
+  .footer-inner { padding: 36px 0 28px; }
+  .footer-brand-name { font-size: 2rem; }
+  .footer-links-group { flex-direction: column; gap: 12px; }
+  .footer-links-col { flex-direction: row; flex-wrap: wrap; gap: 14px 24px; }
+  .footer-socials { gap: 14px; }
+  footer { padding: 0 5% 28px; }
+}
+
+/* ── Small mobile (≤480px) ── */
+@media (max-width: 480px) {
+  nav { padding: 0 4%; height: 58px; }
+  .logo { font-size: 1.2rem; }
+
+  /* Hero */
+  .hero { padding: 0 4%; }
+  .hero-left { padding: 36px 0 12px; }
+  .hero h1 { font-size: clamp(1.6rem, 8vw, 2.4rem); letter-spacing: -0.02em; }
+  .hero-badge { font-size: 0.68rem; padding: 5px 12px; }
+  .hero-sub { font-size: 0.88rem; margin-bottom: 24px; }
+
+  /* Hero search — stacked */
+  .hero-search {
+    flex-direction: column;
+    border-radius: 14px;
+    box-shadow: 0 0 0 3px var(--yellow);
+  }
+  .hero-search input {
+    border-radius: 12px 12px 0 0;
+    padding: 14px 16px;
+    font-size: 0.9rem;
+  }
+  .hero-search button {
+    border-radius: 0 0 12px 12px;
+    padding: 14px;
+    width: 100%;
+    font-size: 0.9rem;
+  }
+
+  /* Hero stats */
+  .hero-stats { gap: 16px; }
+  .stat strong { font-size: 1.4rem; }
+  .stat span { font-size: 0.65rem; }
+
+  /* Why */
+  .why-section { padding: 48px 4%; }
+  .why-header h2 { font-size: 1.35rem; }
+  .why-header p { font-size: 0.875rem; }
+  .why-card h3 { font-size: 1.05rem; }
+  .why-card p { font-size: 0.875rem; }
+  .why-illo { max-width: 200px; }
+
+  /* Categories */
+  .cat-card { flex: 0 0 82%; }
+  .cat-icon-wrap { width: 56px; height: 56px; font-size: 1.6rem; }
+  .cats-nav { margin-top: 18px; }
+
+  /* Tool cards */
+  .tool-card-body { padding: 18px 18px 14px; }
+  .tool-footer { padding: 12px 18px 16px; flex-wrap: wrap; gap: 10px; }
+  .view-btn { width: 100%; text-align: center; }
+  .price-wrap { width: 100%; }
+
+  /* How */
+  .how-grid { grid-template-columns: 1fr; }
+  .how-step { max-width: 320px; margin: 0 auto; }
+
+  /* Section header */
+  .section-header h2 { font-size: 1.4rem; }
+  .section-header p { font-size: 0.875rem; }
+
+  /* CTA */
+  .cta-strip { padding: 48px 4%; }
+  .cta-strip h2 { font-size: 1.5rem; }
+  .cta-btn {
+    padding: 13px 28px;
+    font-size: 0.9rem;
+    width: 100%;
+    text-align: center;
+    display: block;
+  }
+
+  /* Footer */
+  nav { padding: 0 4%; }
+  footer { padding: 0 4% 24px; }
+  .footer-brand-name { font-size: 1.7rem; }
+  .footer-links-col { flex-direction: column; gap: 10px; }
+  .footer-socials { flex-wrap: wrap; gap: 10px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 6px; font-size: 0.75rem; }
+
+  /* Section padding */
+  .section { padding: 48px 4%; }
+  .cta-strip { padding: 48px 4%; }
+  .why-section { padding: 48px 4%; }
+
+  /* Breadcrumb */
+  .breadcrumb { padding: 8px 4%; font-size: 0.72rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">JustOne<span>Find</span></div>
+
+  <!-- Hamburger (mobile only) -->
+  <button class="hamburger" id="hamburger" aria-label="Open menu" onclick="toggleDrawer()">
+    <span></span><span></span><span></span>
+  </button>
+
+  <ul class="nav-links">
+
+    <!-- Website Builders -->
+    <li class="nav-item">
+      <button onclick="toggleMenu(this)">
+        Website Builders
+        <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="mega-panel">
+        <div class="mega-label">Website Builders — 18 tools reviewed</div>
+        <div class="mega-grid mega-grid-2">
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(67,83,255,0.15);">🌐</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">Webflow <span class="mega-badge badge-hot">HOT</span></div>
+              <div class="mega-item-desc">Best for designers · Score 9.4</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(0,167,157,0.15);">🔷</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">Wix</div>
+              <div class="mega-item-desc">Easiest drag-and-drop · Score 8.8</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(255,208,0,0.12);">⬛</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">Squarespace</div>
+              <div class="mega-item-desc">Best for creatives · Score 8.6</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(59,130,246,0.15);">🟦</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">WordPress.com</div>
+              <div class="mega-item-desc">Most flexible CMS · Score 8.2</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(34,197,94,0.13);">🟩</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">Framer <span class="mega-badge badge-new">NEW</span></div>
+              <div class="mega-item-desc">AI-powered builder · Score 8.9</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(248,113,113,0.13);">🔴</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">Webnode</div>
+              <div class="mega-item-desc">Simple & affordable · Score 7.5</div>
+            </div>
+          </div>
+        </div>
+        <div class="mega-featured">
+          <span class="mega-featured-label">🏆 Best Overall: Webflow</span>
+          <a href="#" class="mega-featured-link">See all 18 builders →</a>
+        </div>
+      </div>
+    </li>
+
+    <!-- eCommerce -->
+    <li class="nav-item">
+      <button onclick="toggleMenu(this)">
+        eCommerce
+        <svg class="nav-chevron" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="mega-panel">
+        <div class="mega-label">eCommerce Platforms — 15 tools reviewed</div>
+        <div class="mega-grid mega-grid-2">
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(149,191,71,0.15);">🛒</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">Shopify <span class="mega-badge badge-hot">HOT</span></div>
+              <div class="mega-item-desc">Best all-in-one store · Score 9.1</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(103,58,183,0.15);">🟣</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">WooCommerce</div>
+              <div class="mega-item-desc">Best for WordPress · Score 8.4</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(255,208,0,0.12);">💛</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">BigCommerce</div>
+              <div class="mega-item-desc">Enterprise-grade · Score 8.7</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(59,130,246,0.15);">🔵</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">Ecwid <span class="mega-badge badge-free">FREE</span></div>
+              <div class="mega-item-desc">Add store to any site · Score 7.8</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(234,88,12,0.13);">🟠</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">Squarespace Commerce</div>
+              <div class="mega-item-desc">Design-first store · Score 8.0</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(34,197,94,0.13);">🟢</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">Wix eCommerce</div>
+              <div class="mega-item-desc">Easy beginner store · Score 7.9</div>
+            </div>
+          </div>
+        </div>
+        <div class="mega-featured">
+          <span class="mega-featured-label">🏆 Best Overall: Shopify</span>
+          <a href="#" class="mega-featured-link">See all 15 platforms →</a>
+        </div>
+      </div>
+    </li>
+
+    <!-- Web Hosting -->
+    <li class="nav-item">
+      <button onclick="toggleMenu(this)">
+        Web Hosting
+        <svg class="nav-chevron" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="mega-panel">
+        <div class="mega-label">Web Hosting — 22 providers reviewed</div>
+        <div class="mega-grid mega-grid-2">
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(255,165,0,0.15);">🟧</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">Hostinger <span class="mega-badge badge-hot">HOT</span></div>
+              <div class="mega-item-desc">Best value hosting · Score 9.2</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(34,197,94,0.13);">🟢</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">SiteGround</div>
+              <div class="mega-item-desc">Best performance · Score 8.9</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(59,130,246,0.14);">🔵</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">Bluehost</div>
+              <div class="mega-item-desc">Best for WordPress · Score 8.3</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(168,85,247,0.14);">🟣</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">WP Engine</div>
+              <div class="mega-item-desc">Managed WordPress · Score 8.7</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(255,208,0,0.12);">💛</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">Cloudways</div>
+              <div class="mega-item-desc">Cloud-based hosting · Score 8.5</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(239,68,68,0.13);">🔴</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">A2 Hosting</div>
+              <div class="mega-item-desc">Fastest shared hosting · Score 8.1</div>
+            </div>
+          </div>
+        </div>
+        <div class="mega-featured">
+          <span class="mega-featured-label">🏆 Best Value: Hostinger</span>
+          <a href="#" class="mega-featured-link">See all 22 hosts →</a>
+        </div>
+      </div>
+    </li>
+
+    <!-- More Tools -->
+    <li class="nav-item">
+      <button onclick="toggleMenu(this)">
+        More Tools
+        <svg class="nav-chevron" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="mega-panel wide">
+        <div class="mega-label">All Tool Categories — 500+ reviews</div>
+        <div class="mega-grid mega-grid-3">
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(255,208,0,0.12);">📧</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">Email Marketing</div>
+              <div class="mega-item-desc">24 tools · Best: Mailchimp</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(59,130,246,0.14);">📊</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">CRM & Sales</div>
+              <div class="mega-item-desc">21 tools · Best: HubSpot</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(34,197,94,0.13);">📅</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">Project Mgmt</div>
+              <div class="mega-item-desc">19 tools · Best: Notion</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(168,85,247,0.14);">🤖</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">AI Assistants <span class="mega-badge badge-new">NEW</span></div>
+              <div class="mega-item-desc">30 tools · Best: Claude</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(239,68,68,0.13);">📈</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">SEO & Analytics</div>
+              <div class="mega-item-desc">16 tools · Best: Ahrefs</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(20,184,166,0.14);">💬</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">Live Chat</div>
+              <div class="mega-item-desc">12 tools · Best: Intercom</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(249,115,22,0.13);">🎨</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">Design Tools</div>
+              <div class="mega-item-desc">14 tools · Best: Figma</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(234,179,8,0.13);">💳</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">Payment Gateways</div>
+              <div class="mega-item-desc">11 tools · Best: Stripe</div>
+            </div>
+          </div>
+          <div class="mega-item">
+            <div class="mega-icon" style="background:rgba(99,102,241,0.14);">📣</div>
+            <div class="mega-item-text">
+              <div class="mega-item-title">Social Media</div>
+              <div class="mega-item-desc">18 tools · Best: Buffer</div>
+            </div>
+          </div>
+        </div>
+        <div class="mega-featured">
+          <span class="mega-featured-label">Browse all 500+ tools</span>
+          <a href="#" class="mega-featured-link">View full directory →</a>
+        </div>
+      </div>
+    </li>
+
+    <!-- Guides -->
+    <li class="nav-item">
+      <button onclick="toggleMenu(this)">
+        Guides
+        <svg class="nav-chevron" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="mega-panel narrow">
+        <div class="mega-label">Popular Guides</div>
+        <div class="mega-list">
+          <div class="mega-list-item">
+            <span class="mega-list-dot" style="background:#FFD000;"></span>
+            <span class="mega-list-title">How to Build a Website in 2025</span>
+            <span class="mega-list-meta">12 min</span>
+          </div>
+          <div class="mega-list-item">
+            <span class="mega-list-dot" style="background:#3B82F6;"></span>
+            <span class="mega-list-title">Best Shopify Alternatives</span>
+            <span class="mega-list-meta">8 min</span>
+          </div>
+          <div class="mega-list-item">
+            <span class="mega-list-dot" style="background:#22C55E;"></span>
+            <span class="mega-list-title">Free Website Builders Compared</span>
+            <span class="mega-list-meta">10 min</span>
+          </div>
+          <div class="mega-list-item">
+            <span class="mega-list-dot" style="background:#F87171;"></span>
+            <span class="mega-list-title">How to Choose a Web Host</span>
+            <span class="mega-list-meta">7 min</span>
+          </div>
+          <div class="mega-list-item">
+            <span class="mega-list-dot" style="background:#A78BFA;"></span>
+            <span class="mega-list-title">Email Marketing for Beginners</span>
+            <span class="mega-list-meta">9 min</span>
+          </div>
+          <div class="mega-list-item">
+            <span class="mega-list-dot" style="background:#34D399;"></span>
+            <span class="mega-list-title">Best AI Tools for Small Business</span>
+            <span class="mega-list-meta">11 min</span>
+          </div>
+        </div>
+        <div class="mega-featured">
+          <span class="mega-featured-label">📚 All guides</span>
+          <a href="#" class="mega-featured-link">Browse guides →</a>
+        </div>
+      </div>
+    </li>
+
+    <!-- Blog -->
+    <li class="nav-item">
+      <button onclick="toggleMenu(this)">
+        Blog
+        <svg class="nav-chevron" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="mega-panel narrow">
+        <div class="mega-label">Latest Articles</div>
+        <div class="mega-list">
+          <div class="mega-list-item">
+            <span class="mega-list-dot" style="background:#FFD000;"></span>
+            <span class="mega-list-title">Webflow vs Framer: 2025 Verdict <span class="mega-badge badge-new">NEW</span></span>
+            <span class="mega-list-meta">May 9</span>
+          </div>
+          <div class="mega-list-item">
+            <span class="mega-list-dot" style="background:#3B82F6;"></span>
+            <span class="mega-list-title">10 Best Shopify Apps This Year</span>
+            <span class="mega-list-meta">May 7</span>
+          </div>
+          <div class="mega-list-item">
+            <span class="mega-list-dot" style="background:#22C55E;"></span>
+            <span class="mega-list-title">Hostinger Review: Is It Worth It?</span>
+            <span class="mega-list-meta">May 5</span>
+          </div>
+          <div class="mega-list-item">
+            <span class="mega-list-dot" style="background:#F87171;"></span>
+            <span class="mega-list-title">HubSpot Free CRM — Full Breakdown</span>
+            <span class="mega-list-meta">May 3</span>
+          </div>
+          <div class="mega-list-item">
+            <span class="mega-list-dot" style="background:#A78BFA;"></span>
+            <span class="mega-list-title">Claude AI vs ChatGPT in 2025</span>
+            <span class="mega-list-meta">May 1</span>
+          </div>
+        </div>
+        <div class="mega-featured">
+          <span class="mega-featured-label">✍️ New posts weekly</span>
+          <a href="#" class="mega-featured-link">Read all posts →</a>
+        </div>
+      </div>
+    </li>
+
+    <li class="nav-item">
+      <a href="#" class="nav-cta">Find My Tool →</a>
+    </li>
+
+  </ul>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-drawer" id="mobileDrawer">
+
+  <!-- Website Builders -->
+  <div class="mobile-nav-item">
+    <button class="mobile-nav-btn" onclick="toggleSub(this)">
+      Website Builders
+      <svg viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="mobile-submenu">
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">🌐</span><div class="mobile-sub-text"><strong>Webflow</strong><span>Best for designers · 9.4</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">🔷</span><div class="mobile-sub-text"><strong>Wix</strong><span>Easiest to use · 8.8</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">⬛</span><div class="mobile-sub-text"><strong>Squarespace</strong><span>Best for creatives · 8.6</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">🟦</span><div class="mobile-sub-text"><strong>WordPress.com</strong><span>Most flexible · 8.2</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">🟩</span><div class="mobile-sub-text"><strong>Framer</strong><span>AI-powered · 8.9</span></div></div>
+    </div>
+  </div>
+
+  <!-- eCommerce -->
+  <div class="mobile-nav-item">
+    <button class="mobile-nav-btn" onclick="toggleSub(this)">
+      eCommerce
+      <svg viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="mobile-submenu">
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">🛒</span><div class="mobile-sub-text"><strong>Shopify</strong><span>Best all-in-one · 9.1</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">🟣</span><div class="mobile-sub-text"><strong>WooCommerce</strong><span>Best for WordPress · 8.4</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">💛</span><div class="mobile-sub-text"><strong>BigCommerce</strong><span>Enterprise-grade · 8.7</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">🔵</span><div class="mobile-sub-text"><strong>Ecwid</strong><span>Add store anywhere · 7.8</span></div></div>
+    </div>
+  </div>
+
+  <!-- Web Hosting -->
+  <div class="mobile-nav-item">
+    <button class="mobile-nav-btn" onclick="toggleSub(this)">
+      Web Hosting
+      <svg viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="mobile-submenu">
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">🟧</span><div class="mobile-sub-text"><strong>Hostinger</strong><span>Best value · 9.2</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">🟢</span><div class="mobile-sub-text"><strong>SiteGround</strong><span>Best performance · 8.9</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">🔵</span><div class="mobile-sub-text"><strong>Bluehost</strong><span>Best for WordPress · 8.3</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">🟣</span><div class="mobile-sub-text"><strong>WP Engine</strong><span>Managed WP · 8.7</span></div></div>
+    </div>
+  </div>
+
+  <!-- More Tools -->
+  <div class="mobile-nav-item">
+    <button class="mobile-nav-btn" onclick="toggleSub(this)">
+      More Tools
+      <svg viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="mobile-submenu">
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">📧</span><div class="mobile-sub-text"><strong>Email Marketing</strong><span>24 tools · Best: Mailchimp</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">📊</span><div class="mobile-sub-text"><strong>CRM & Sales</strong><span>21 tools · Best: HubSpot</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">🤖</span><div class="mobile-sub-text"><strong>AI Assistants</strong><span>30 tools · Best: Claude</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">📈</span><div class="mobile-sub-text"><strong>SEO & Analytics</strong><span>16 tools · Best: Ahrefs</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">🎨</span><div class="mobile-sub-text"><strong>Design Tools</strong><span>14 tools · Best: Figma</span></div></div>
+    </div>
+  </div>
+
+  <!-- Guides -->
+  <div class="mobile-nav-item">
+    <button class="mobile-nav-btn" onclick="toggleSub(this)">
+      Guides
+      <svg viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="mobile-submenu">
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">📖</span><div class="mobile-sub-text"><strong>How to Build a Website</strong><span>12 min read</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">📖</span><div class="mobile-sub-text"><strong>Best Shopify Alternatives</strong><span>8 min read</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">📖</span><div class="mobile-sub-text"><strong>Free Website Builders</strong><span>10 min read</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">📖</span><div class="mobile-sub-text"><strong>How to Choose a Web Host</strong><span>7 min read</span></div></div>
+    </div>
+  </div>
+
+  <!-- Blog -->
+  <div class="mobile-nav-item">
+    <button class="mobile-nav-btn" onclick="toggleSub(this)">
+      Blog
+      <svg viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="mobile-submenu">
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">✍️</span><div class="mobile-sub-text"><strong>Webflow vs Framer 2025</strong><span>May 9</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">✍️</span><div class="mobile-sub-text"><strong>10 Best Shopify Apps</strong><span>May 7</span></div></div>
+      <div class="mobile-sub-item"><span class="mobile-sub-icon">✍️</span><div class="mobile-sub-text"><strong>Hostinger Review 2025</strong><span>May 5</span></div></div>
+    </div>
+  </div>
+
+  <a href="#" class="mobile-cta">Find My Perfect Tool →</a>
+</div>
+
+<script>
+function toggleDrawer() {
+  const drawer = document.getElementById('mobileDrawer');
+  const btn = document.getElementById('hamburger');
+  drawer.classList.toggle('open');
+  btn.classList.toggle('open');
+  document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+}
+function toggleSub(btn) {
+  const sub = btn.nextElementSibling;
+  const isOpen = sub.classList.contains('open');
+  document.querySelectorAll('.mobile-submenu.open').forEach(el => el.classList.remove('open'));
+  document.querySelectorAll('.mobile-nav-btn.open').forEach(el => el.classList.remove('open'));
+  if (!isOpen) { sub.classList.add('open'); btn.classList.add('open'); }
+}
+</script>
+
+<script>
+function toggleMenu(btn) {
+  const item = btn.closest('.nav-item');
+  const isOpen = item.classList.contains('open');
+  // close all
+  document.querySelectorAll('.nav-item.open').forEach(el => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+// Close on outside click
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav-item')) {
+    document.querySelectorAll('.nav-item.open').forEach(el => el.classList.remove('open'));
+  }
+});
+</script>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">⚡ 500+ Tools Reviewed</div>
+    <h1>Find the <em>Right Tool</em><br>on the First Try</h1>
+    <p class="hero-sub">Honest reviews, side-by-side comparisons, and expert picks — so you stop wasting time on the wrong software.</p>
+    <div class="hero-search">
+      <input type="text" placeholder="Search website builders, email tools, CRMs…"/>
+      <button>Search</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>500+</strong><span>Tools Reviewed</span></div>
+      <div class="stat"><strong>2M+</strong><span>Monthly Readers</span></div>
+      <div class="stat"><strong>100%</strong><span>Independent</span></div>
+    </div>
+  </div>
+
+  <!-- Hero SVG: polished dashboard illustration -->
+  <div class="hero-right">
+    <div class="hero-illo-wrap">
+      <svg viewBox="0 0 500 430" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <defs>
+          <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#202020"/><stop offset="100%" stop-color="#141414"/></linearGradient>
+          <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFD000"/><stop offset="100%" stop-color="#FFE566"/></linearGradient>
+          <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#93C5FD"/></linearGradient>
+          <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#6EE7B7"/></linearGradient>
+          <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F87171"/><stop offset="100%" stop-color="#FCA5A5"/></linearGradient>
+          <filter id="fs" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="rgba(0,0,0,0.45)"/>
+          </filter>
+          <filter id="fss" x="-20%" y="-20%" width="140%" height="150%">
+            <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="rgba(0,0,0,0.35)"/>
+          </filter>
+        </defs>
+
+        <!-- ── Main card ── -->
+        <rect x="60" y="52" width="340" height="250" rx="20" fill="url(#cg)" filter="url(#fs)"/>
+        <rect x="60" y="52" width="340" height="250" rx="20" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+
+        <!-- Title bar -->
+        <rect x="60" y="52" width="340" height="46" rx="20" fill="#1C1C1C"/>
+        <rect x="60" y="76" width="340" height="22" fill="#1C1C1C"/>
+        <circle cx="82" cy="75" r="5.5" fill="#EF4444"/>
+        <circle cx="99" cy="75" r="5.5" fill="#F59E0B"/>
+        <circle cx="116" cy="75" r="5.5" fill="#22C55E"/>
+        <rect x="138" y="66" width="168" height="18" rx="5" fill="#2A2A2A"/>
+        <text x="154" y="78.5" font-family="'Open Sans',sans-serif" font-size="8.5" fill="#4A4A4A" font-weight="500">justonefind.com/reviews</text>
+
+        <!-- Section label -->
+        <text x="80" y="122" font-family="'Open Sans',sans-serif" font-size="9" fill="#555" font-weight="700" letter-spacing="0.08em">TOOL COMPARISON SCORES</text>
+
+        <!-- Bar rows -->
+        <!-- Webflow -->
+        <text x="80" y="145" font-family="'Open Sans',sans-serif" font-size="10" fill="#CCC" font-weight="600">Webflow</text>
+        <rect x="80" y="150" width="220" height="12" rx="6" fill="#2A2A2A"/>
+        <rect x="80" y="150" width="202" height="12" rx="6" fill="url(#bg1)"/>
+        <text x="310" y="161" font-family="'Open Sans',sans-serif" font-size="10" fill="#FFD000" font-weight="800">9.4</text>
+
+        <!-- Shopify -->
+        <text x="80" y="180" font-family="'Open Sans',sans-serif" font-size="10" fill="#CCC" font-weight="600">Shopify</text>
+        <rect x="80" y="185" width="220" height="12" rx="6" fill="#2A2A2A"/>
+        <rect x="80" y="185" width="188" height="12" rx="6" fill="url(#bg2)"/>
+        <text x="310" y="196" font-family="'Open Sans',sans-serif" font-size="10" fill="#93C5FD" font-weight="800">8.5</text>
+
+        <!-- Mailchimp -->
+        <text x="80" y="215" font-family="'Open Sans',sans-serif" font-size="10" fill="#CCC" font-weight="600">Mailchimp</text>
+        <rect x="80" y="220" width="220" height="12" rx="6" fill="#2A2A2A"/>
+        <rect x="80" y="220" width="178" height="12" rx="6" fill="url(#bg3)"/>
+        <text x="310" y="231" font-family="'Open Sans',sans-serif" font-size="10" fill="#6EE7B7" font-weight="800">8.1</text>
+
+        <!-- HubSpot -->
+        <text x="80" y="250" font-family="'Open Sans',sans-serif" font-size="10" fill="#CCC" font-weight="600">HubSpot</text>
+        <rect x="80" y="255" width="220" height="12" rx="6" fill="#2A2A2A"/>
+        <rect x="80" y="255" width="162" height="12" rx="6" fill="url(#bg4)"/>
+        <text x="310" y="266" font-family="'Open Sans',sans-serif" font-size="10" fill="#FCA5A5" font-weight="800">7.4</text>
+
+        <!-- Divider + footer row -->
+        <line x1="80" y1="282" x2="380" y2="282" stroke="#222" stroke-width="1"/>
+        <text x="86" y="296" font-family="'Open Sans',sans-serif" font-size="8" fill="#444">Updated May 2025</text>
+        <rect x="210" y="284" width="60" height="18" rx="5" fill="rgba(255,208,0,0.1)" stroke="rgba(255,208,0,0.22)" stroke-width="1"/>
+        <text x="221" y="296" font-family="'Open Sans',sans-serif" font-size="8" fill="#FFD000" font-weight="700">156 tools</text>
+        <rect x="282" y="284" width="68" height="18" rx="5" fill="rgba(34,197,94,0.1)" stroke="rgba(34,197,94,0.22)" stroke-width="1"/>
+        <text x="291" y="296" font-family="'Open Sans',sans-serif" font-size="8" fill="#22C55E" font-weight="700">Free picks ✓</text>
+
+        <!-- ── Floating: Top Rated badge ── -->
+        <rect x="318" y="24" width="152" height="68" rx="16" fill="#FFD000" filter="url(#fss)"/>
+        <text x="336" y="50" font-family="'Open Sans',sans-serif" font-size="11.5" fill="#0D0D0D" font-weight="800">⭐ Top Rated</text>
+        <text x="336" y="66" font-family="'Open Sans',sans-serif" font-size="9" fill="#6B5800" font-weight="600">Webflow · Score 9.4</text>
+        <text x="336" y="80" font-family="'Open Sans',sans-serif" font-size="8" fill="#897200">1,240 verified reviews</text>
+
+        <!-- ── Floating: Free plan card ── -->
+        <rect x="10" y="160" width="136" height="68" rx="16" fill="#1A1A1A" stroke="#282828" stroke-width="1" filter="url(#fss)"/>
+        <circle cx="32" cy="184" r="10" fill="rgba(34,197,94,0.15)"/>
+        <text x="27.5" y="188.5" font-size="11" fill="#22C55E">✓</text>
+        <text x="48" y="183" font-family="'Open Sans',sans-serif" font-size="10" fill="#fff" font-weight="700">Free Plan</text>
+        <text x="48" y="196" font-family="'Open Sans',sans-serif" font-size="8.5" fill="#555">No credit card</text>
+        <rect x="24" y="208" width="108" height="8" rx="4" fill="#2A2A2A"/>
+        <rect x="24" y="208" width="74" height="8" rx="4" fill="#22C55E" opacity="0.5"/>
+
+        <!-- ── Floating: Independent pill ── -->
+        <rect x="16" y="118" width="136" height="32" rx="99" fill="#161616" stroke="#252525" stroke-width="1"/>
+        <circle cx="34" cy="134" r="9" fill="rgba(255,208,0,0.12)"/>
+        <text x="30" y="138.5" font-size="11">🛡</text>
+        <text x="48" y="138" font-family="'Open Sans',sans-serif" font-size="9" fill="#BBB" font-weight="600">100% Independent</text>
+
+        <!-- ── Floating: review count card ── -->
+        <rect x="344" y="306" width="132" height="70" rx="16" fill="#1A1A1A" stroke="#252525" stroke-width="1" filter="url(#fss)"/>
+        <text x="360" y="330" font-family="'Open Sans',sans-serif" font-size="8.5" fill="#555" font-weight="700" letter-spacing="0.06em">EXPERT REVIEWS</text>
+        <text x="360" y="356" font-family="'Montserrat',sans-serif" font-size="20" fill="#FFD000" font-weight="800">2,000+</text>
+        <text x="360" y="368" font-family="'Open Sans',sans-serif" font-size="8" fill="#444">Published this year</text>
+
+        <!-- ── Floating search bar ── -->
+        <rect x="66" y="318" width="258" height="48" rx="14" fill="#fff" filter="url(#fss)"/>
+        <circle cx="90" cy="342" r="9" fill="rgba(255,208,0,0.15)"/>
+        <text x="85.5" y="346.5" font-size="11">🔍</text>
+        <text x="106" y="346" font-family="'Open Sans',sans-serif" font-size="10" fill="#BDBDBD">Best website builder 2025…</text>
+        <rect x="280" y="324" width="34" height="34" rx="10" fill="#FFD000"/>
+        <text x="291" y="346" font-size="14" fill="#000" font-weight="800">→</text>
+
+        <!-- Dot accents -->
+        <circle cx="30" cy="395" r="5" fill="#FFD000" opacity="0.35"/>
+        <circle cx="46" cy="395" r="5" fill="#3B82F6" opacity="0.28"/>
+        <circle cx="62" cy="395" r="5" fill="#14B8A6" opacity="0.28"/>
+
+        <!-- Sparkles -->
+        <text x="472" y="76" font-size="20" fill="#FFD000" opacity="0.5">✦</text>
+        <text x="18" y="50" font-size="13" fill="#FFD000" opacity="0.4">✦</text>
+        <text x="436" y="310" font-size="11" fill="#3B82F6" opacity="0.5">✦</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- WHY SECTION — tooltester exact style -->
+<section class="why-section">
+  <div class="why-header">
+    <h2>We recommend the web tools you need<br>to kick-start your projects</h2>
+    <p>Independent, expert-tested, and always up to date — so you can decide with confidence.</p>
+  </div>
+  <div class="why-grid">
+
+    <!-- 1: Making it easy — meditating person + screen -->
+    <div class="why-card">
+      <svg class="why-illo" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <!-- Screen/window behind person -->
+        <rect x="60" y="20" width="180" height="140" rx="10" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/>
+        <!-- title bar red button -->
+        <rect x="60" y="20" width="180" height="26" rx="10" fill="#f0f0f0" stroke="#1a1a1a" stroke-width="2.5"/>
+        <rect x="60" y="34" width="180" height="12" fill="#f0f0f0"/>
+        <circle cx="76" cy="33" r="5" fill="#FF5F57"/>
+        <circle cx="90" cy="33" r="5" fill="#FEBC2E"/>
+        <circle cx="104" cy="33" r="5" fill="#28C840"/>
+        <!-- Screen content lines -->
+        <rect x="76" y="58" width="90" height="8" rx="4" fill="#FFD000"/>
+        <rect x="76" y="72" width="130" height="6" rx="3" fill="#e8e8e8"/>
+        <rect x="76" y="83" width="110" height="6" rx="3" fill="#e8e8e8"/>
+        <rect x="76" y="94" width="120" height="6" rx="3" fill="#e8e8e8"/>
+        <rect x="76" y="105" width="100" height="6" rx="3" fill="#e8e8e8"/>
+        <!-- Moon crescent accent top right -->
+        <path d="M222 38 Q234 38 234 50 Q222 50 222 38Z" fill="#1a1a1a" opacity="0.08"/>
+        <!-- Cursor arrow -->
+        <path d="M210 95 L218 115 L213 112 L212 122 L208 112 L203 115 Z" fill="#1a1a1a" stroke="#fff" stroke-width="0.8"/>
+        <!-- Small star accents -->
+        <path d="M55 60 L57 54 L59 60 L65 62 L59 64 L57 70 L55 64 L49 62 Z" fill="#FFD000" opacity="0.8"/>
+        <path d="M248 78 L250 73 L252 78 L257 80 L252 82 L250 87 L248 82 L243 80 Z" fill="#1a1a1a" opacity="0.12"/>
+
+        <!-- Person sitting cross-legged (meditating) -->
+        <!-- Shadow -->
+        <ellipse cx="150" cy="260" rx="52" ry="10" fill="#1a1a1a" opacity="0.08"/>
+        <!-- Crossed legs -->
+        <path d="M108 235 Q100 250 88 252 Q82 254 86 258 Q96 258 108 248Z" fill="#1a1a1a"/>
+        <path d="M192 235 Q200 250 212 252 Q218 254 214 258 Q204 258 192 248Z" fill="#1a1a1a"/>
+        <!-- Feet -->
+        <ellipse cx="90" cy="257" rx="10" ry="5" fill="#e8a89c" transform="rotate(-10,90,257)"/>
+        <ellipse cx="210" cy="257" rx="10" ry="5" fill="#e8a89c" transform="rotate(10,210,257)"/>
+        <!-- Body/torso -->
+        <path d="M126 210 Q126 240 150 245 Q174 240 174 210 Q174 195 150 195 Q126 195 126 210Z" fill="#27aae1"/>
+        <!-- Collar V-neck -->
+        <path d="M144 200 L150 210 L156 200" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+        <!-- Left arm resting on knee -->
+        <path d="M130 218 Q116 230 108 238" stroke="#e8c8b8" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <circle cx="106" cy="240" r="7" fill="#e8c8b8"/>
+        <!-- Right arm resting on knee -->
+        <path d="M170 218 Q184 230 192 238" stroke="#e8c8b8" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <circle cx="194" cy="240" r="7" fill="#e8c8b8"/>
+        <!-- Neck -->
+        <rect x="144" y="186" width="12" height="14" rx="5" fill="#e8c8b8"/>
+        <!-- Head -->
+        <ellipse cx="150" cy="174" rx="22" ry="24" fill="#e8c8b8"/>
+        <!-- Hair — black bob -->
+        <path d="M128 170 Q128 148 150 148 Q172 148 172 170 Q172 156 168 152 Q160 146 150 146 Q140 146 132 152 Q128 156 128 170Z" fill="#1a1a1a"/>
+        <path d="M128 168 Q125 178 128 184" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path d="M172 168 Q175 178 172 184" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <!-- Glasses — blue tinted -->
+        <rect x="138" y="171" width="12" height="9" rx="4" fill="rgba(39,170,225,0.3)" stroke="#1a1a1a" stroke-width="1.5"/>
+        <rect x="151" y="171" width="12" height="9" rx="4" fill="rgba(39,170,225,0.3)" stroke="#1a1a1a" stroke-width="1.5"/>
+        <line x1="150" y1="175" x2="151" y2="175" stroke="#1a1a1a" stroke-width="1.5"/>
+        <line x1="136" y1="175" x2="133" y2="174" stroke="#1a1a1a" stroke-width="1.5"/>
+        <line x1="163" y1="175" x2="166" y2="174" stroke="#1a1a1a" stroke-width="1.5"/>
+        <!-- Smile -->
+        <path d="M144 183 Q150 188 156 183" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <!-- Small sparkles floating -->
+        <path d="M76 145 L78 139 L80 145 L86 147 L80 149 L78 155 L76 149 L70 147 Z" fill="#27aae1" opacity="0.6"/>
+        <circle cx="230" cy="158" r="3" fill="#FFD000" opacity="0.7"/>
+        <circle cx="68" cy="168" r="2" fill="#1a1a1a" opacity="0.15"/>
+      </svg>
+      <h3>Making it easy</h3>
+      <p>We offer you honest, objective and in-depth reviews of the best web tools available.</p>
+    </div>
+
+    <!-- 2: By your side — person with globe & sale sign -->
+    <div class="why-card">
+      <svg class="why-illo" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <!-- Globe -->
+        <circle cx="112" cy="95" r="44" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/>
+        <ellipse cx="112" cy="95" rx="22" ry="44" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+        <ellipse cx="112" cy="95" rx="44" ry="16" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+        <line x1="68" y1="95" x2="156" y2="95" stroke="#1a1a1a" stroke-width="1.5"/>
+        <line x1="71" y1="74" x2="153" y2="74" stroke="#1a1a1a" stroke-width="1"/>
+        <line x1="71" y1="116" x2="153" y2="116" stroke="#1a1a1a" stroke-width="1"/>
+        <!-- Globe highlight -->
+        <circle cx="98" cy="82" r="8" fill="#27aae1" opacity="0.18"/>
+
+        <!-- SALE starburst -->
+        <path d="M190 50 L196 38 L202 50 L214 46 L210 58 L222 62 L212 70 L218 82 L206 78 L202 90 L196 78 L184 82 L188 70 L176 62 L188 58 L184 46 Z" fill="#27aae1"/>
+        <text x="188" y="67" font-family="'Open Sans',sans-serif" font-size="11" fill="#fff" font-weight="800">SALE</text>
+
+        <!-- Price tag -->
+        <rect x="178" y="92" width="58" height="22" rx="5" fill="#1a1a1a"/>
+        <text x="185" y="108" font-family="'Open Sans',sans-serif" font-size="12" fill="#FFD000" font-weight="800">$99</text>
+
+        <!-- Percent signs -->
+        <text x="70" y="165" font-family="'Open Sans',sans-serif" font-size="22" fill="#1a1a1a" font-weight="700" opacity="0.15">%</text>
+        <text x="90" y="180" font-family="'Open Sans',sans-serif" font-size="16" fill="#27aae1" font-weight="700" opacity="0.4">%</text>
+
+        <!-- Toggle/switch pill -->
+        <rect x="178" y="118" width="52" height="22" rx="11" fill="#e8e8e8" stroke="#1a1a1a" stroke-width="1.5"/>
+        <circle cx="218" cy="129" r="9" fill="#27aae1"/>
+
+        <!-- Horizontal lines (content) -->
+        <rect x="68" y="155" width="80" height="7" rx="3" fill="#1a1a1a" opacity="0.12"/>
+        <rect x="68" y="166" width="64" height="7" rx="3" fill="#1a1a1a" opacity="0.08"/>
+        <rect x="68" y="177" width="72" height="7" rx="3" fill="#1a1a1a" opacity="0.08"/>
+
+        <!-- Person sitting, arm raised holding globe -->
+        <ellipse cx="190" cy="262" rx="42" ry="9" fill="#1a1a1a" opacity="0.07"/>
+        <!-- Legs sitting -->
+        <path d="M168 240 Q160 255 148 256 Q142 258 145 263 Q155 263 168 252Z" fill="#1a1a1a"/>
+        <path d="M212 240 Q220 255 232 256 Q238 258 235 263 Q225 263 212 252Z" fill="#1a1a1a"/>
+        <ellipse cx="148" cy="261" rx="9" ry="5" fill="#e8a89c" transform="rotate(-8,148,261)"/>
+        <ellipse cx="232" cy="261" rx="9" ry="5" fill="#e8a89c" transform="rotate(8,232,261)"/>
+        <!-- Body -->
+        <path d="M172 215 Q172 242 190 246 Q208 242 208 215 Q208 200 190 200 Q172 200 172 215Z" fill="#27aae1"/>
+        <!-- Left arm raised up holding globe connection line -->
+        <path d="M175 218 Q155 200 140 175 Q128 155 112 139" stroke="#e8c8b8" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <circle cx="112" cy="138" r="7" fill="#e8c8b8"/>
+        <!-- Right arm down -->
+        <path d="M205 220 Q218 234 226 243" stroke="#e8c8b8" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <circle cx="228" cy="245" r="7" fill="#e8c8b8"/>
+        <!-- Neck -->
+        <rect x="184" y="190" width="12" height="14" rx="5" fill="#e8c8b8"/>
+        <!-- Head -->
+        <ellipse cx="190" cy="178" rx="21" ry="23" fill="#e8c8b8"/>
+        <!-- Hair with headphones style -->
+        <path d="M169 175 Q169 155 190 152 Q211 155 211 175 Q211 160 207 155 Q199 149 190 149 Q181 149 173 155 Q169 160 169 175Z" fill="#1a1a1a"/>
+        <rect x="167" y="170" width="6" height="12" rx="3" fill="#1a1a1a"/>
+        <rect x="207" y="170" width="6" height="12" rx="3" fill="#1a1a1a"/>
+        <path d="M169 172 Q169 162 190 162 Q211 162 211 172" stroke="#1a1a1a" stroke-width="3" fill="none"/>
+        <!-- Glasses -->
+        <rect x="179" y="175" width="11" height="8" rx="3.5" fill="rgba(39,170,225,0.3)" stroke="#1a1a1a" stroke-width="1.5"/>
+        <rect x="191" y="175" width="11" height="8" rx="3.5" fill="rgba(39,170,225,0.3)" stroke="#1a1a1a" stroke-width="1.5"/>
+        <line x1="190" y1="179" x2="191" y2="179" stroke="#1a1a1a" stroke-width="1.5"/>
+        <!-- Smile -->
+        <path d="M184 186 Q190 191 196 186" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <!-- Floating sparkle -->
+        <path d="M240 105 L242 99 L244 105 L250 107 L244 109 L242 115 L240 109 L234 107 Z" fill="#FFD000" opacity="0.7"/>
+      </svg>
+      <h3>By your side</h3>
+      <p>If you have any questions or need guidance in the decision process, don't worry, we've got your back.</p>
+    </div>
+
+    <!-- 3: Always up-to-date — skateboarder with arrows & envelope -->
+    <div class="why-card">
+      <svg class="why-illo" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <!-- Envelope -->
+        <rect x="58" y="38" width="74" height="54" rx="6" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/>
+        <path d="M58 44 L95 66 L132 44" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Envelope flap open -->
+        <path d="M58 44 Q58 38 64 38 L126 38 Q132 38 132 44 L95 62 Z" fill="#f0f0f0" stroke="#1a1a1a" stroke-width="1.5"/>
+
+        <!-- Paper airplane -->
+        <path d="M155 28 L172 52 L185 42 L192 68 L210 32 Z" fill="#1a1a1a"/>
+        <path d="M172 52 L192 68 L185 42Z" fill="#fff" opacity="0.25"/>
+        <!-- Plane trail -->
+        <path d="M155 28 Q148 38 142 50" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.3" stroke-linecap="round"/>
+
+        <!-- Arrows refresh (circular) -->
+        <path d="M88 122 Q88 100 110 96 Q132 92 140 108" stroke="#27aae1" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M136 100 L140 108 L148 104" stroke="#27aae1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M130 152 Q130 172 108 176 Q86 180 78 164" stroke="#27aae1" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M82 172 L78 164 L70 168" stroke="#27aae1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+        <!-- Cloud -->
+        <path d="M160 108 Q158 96 168 92 Q172 82 184 84 Q192 76 202 82 Q212 80 214 90 Q222 92 220 104 Z" fill="#e8e8e8" stroke="#1a1a1a" stroke-width="1.8"/>
+
+        <!-- Red flag on pole -->
+        <line x1="232" y1="85" x2="232" y2="125" stroke="#1a1a1a" stroke-width="2.5"/>
+        <path d="M232 85 L250 93 L232 101 Z" fill="#FF5F57"/>
+
+        <!-- Motion lines for skateboarder -->
+        <line x1="62" y1="220" x2="46" y2="220" stroke="#e8e8e8" stroke-width="3" stroke-linecap="round"/>
+        <line x1="58" y1="232" x2="38" y2="232" stroke="#e8e8e8" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="55" y1="244" x2="36" y2="244" stroke="#e8e8e8" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Skateboard -->
+        <rect x="116" y="255" width="100" height="12" rx="6" fill="#1a1a1a"/>
+        <circle cx="132" cy="267" r="7" fill="#555"/>
+        <circle cx="132" cy="267" r="3" fill="#888"/>
+        <circle cx="200" cy="267" r="7" fill="#555"/>
+        <circle cx="200" cy="267" r="3" fill="#888"/>
+
+        <!-- Person on skateboard — leaning forward -->
+        <!-- Back leg -->
+        <path d="M185 245 L198 257" stroke="#1a1a1a" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <!-- Front leg -->
+        <path d="M168 242 L152 257" stroke="#1a1a1a" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <!-- Body — leaning -->
+        <path d="M155 210 Q155 240 175 245 Q195 240 200 218 Q198 200 178 198 Q158 198 155 210Z" fill="#27aae1"/>
+        <!-- Back arm stretched out -->
+        <path d="M198 220 Q218 215 232 210" stroke="#e8c8b8" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <circle cx="234" cy="209" r="7" fill="#e8c8b8"/>
+        <!-- Front arm stretched forward -->
+        <path d="M158 215 Q142 205 128 200" stroke="#e8c8b8" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <circle cx="126" cy="199" r="7" fill="#e8c8b8"/>
+        <!-- Neck -->
+        <rect x="172" y="188" width="12" height="14" rx="5" fill="#e8c8b8"/>
+        <!-- Head tilted forward -->
+        <ellipse cx="177" cy="176" rx="21" ry="22" fill="#e8c8b8" transform="rotate(-10,177,176)"/>
+        <!-- Hair -->
+        <path d="M158 170 Q160 150 178 148 Q196 150 196 168 Q194 154 190 150 Q183 145 177 145 Q168 146 162 152 Q158 157 158 170Z" fill="#1a1a1a"/>
+        <!-- Glasses -->
+        <rect x="166" y="173" width="10" height="8" rx="3.5" fill="rgba(39,170,225,0.3)" stroke="#1a1a1a" stroke-width="1.5"/>
+        <rect x="177" y="171" width="10" height="8" rx="3.5" fill="rgba(39,170,225,0.3)" stroke="#1a1a1a" stroke-width="1.5"/>
+        <line x1="176" y1="177" x2="177" y2="175" stroke="#1a1a1a" stroke-width="1.5"/>
+        <!-- Orange shoes -->
+        <ellipse cx="151" cy="258" rx="11" ry="6" fill="#FF7F3F" transform="rotate(-15,151,258)"/>
+        <ellipse cx="198" cy="258" rx="11" ry="6" fill="#FF7F3F" transform="rotate(10,198,258)"/>
+        <!-- Sparkle -->
+        <path d="M252 140 L254 134 L256 140 L262 142 L256 144 L254 150 L252 144 L246 142 Z" fill="#FFD000" opacity="0.65"/>
+      </svg>
+      <h3>Always up-to-date</h3>
+      <p>In a fast-paced, ever-changing world, we constantly update our reviews with the most up-to-date information.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section section-bg">
+  <div class="section-header">
+    <h2>Browse by Category</h2>
+    <p>We cover the tools that matter most for growing businesses.</p>
+  </div>
+
+  <div class="cats-carousel-outer">
+    <div class="cats-carousel" id="catsCarousel">
+
+      <!-- Website Builders -->
+      <div class="cat-card">
+        <div class="cat-icon-wrap" style="background:rgba(67,83,255,0.1);">🌐</div>
+        <h3>Website Builders</h3>
+        <p>18 tools reviewed</p>
+        <div class="cat-arrow">Explore →</div>
+      </div>
+
+      <!-- eCommerce -->
+      <div class="cat-card">
+        <div class="cat-icon-wrap" style="background:rgba(149,191,71,0.12);">🛒</div>
+        <h3>eCommerce</h3>
+        <p>15 tools reviewed</p>
+        <div class="cat-arrow">Explore →</div>
+      </div>
+
+      <!-- Web Hosting -->
+      <div class="cat-card">
+        <div class="cat-icon-wrap" style="background:rgba(255,208,0,0.15);">🖥️</div>
+        <h3>Web Hosting</h3>
+        <p>22 tools reviewed</p>
+        <div class="cat-arrow">Explore →</div>
+      </div>
+
+      <!-- Email Marketing -->
+      <div class="cat-card">
+        <div class="cat-icon-wrap" style="background:rgba(239,68,68,0.1);">📧</div>
+        <h3>Email Marketing</h3>
+        <p>24 tools reviewed</p>
+        <div class="cat-arrow">Explore →</div>
+      </div>
+
+      <!-- CRM & Sales -->
+      <div class="cat-card">
+        <div class="cat-icon-wrap" style="background:rgba(59,130,246,0.1);">📊</div>
+        <h3>CRM & Sales</h3>
+        <p>21 tools reviewed</p>
+        <div class="cat-arrow">Explore →</div>
+      </div>
+
+      <!-- AI Assistants -->
+      <div class="cat-card">
+        <div class="cat-icon-wrap" style="background:rgba(168,85,247,0.1);">🤖</div>
+        <h3>AI Assistants</h3>
+        <p>30 tools reviewed</p>
+        <div class="cat-arrow">Explore →</div>
+      </div>
+
+      <!-- Project Management -->
+      <div class="cat-card">
+        <div class="cat-icon-wrap" style="background:rgba(34,197,94,0.1);">📅</div>
+        <h3>Project Mgmt</h3>
+        <p>19 tools reviewed</p>
+        <div class="cat-arrow">Explore →</div>
+      </div>
+
+      <!-- SEO & Analytics -->
+      <div class="cat-card">
+        <div class="cat-icon-wrap" style="background:rgba(249,115,22,0.1);">📈</div>
+        <h3>SEO & Analytics</h3>
+        <p>16 tools reviewed</p>
+        <div class="cat-arrow">Explore →</div>
+      </div>
+
+      <!-- Design Tools -->
+      <div class="cat-card">
+        <div class="cat-icon-wrap" style="background:rgba(236,72,153,0.1);">🎨</div>
+        <h3>Design Tools</h3>
+        <p>14 tools reviewed</p>
+        <div class="cat-arrow">Explore →</div>
+      </div>
+
+      <!-- Live Chat -->
+      <div class="cat-card">
+        <div class="cat-icon-wrap" style="background:rgba(20,184,166,0.1);">💬</div>
+        <h3>Live Chat</h3>
+        <p>12 tools reviewed</p>
+        <div class="cat-arrow">Explore →</div>
+      </div>
+
+      <!-- Payment Gateways -->
+      <div class="cat-card">
+        <div class="cat-icon-wrap" style="background:rgba(234,179,8,0.12);">💳</div>
+        <h3>Payment Gateways</h3>
+        <p>11 tools reviewed</p>
+        <div class="cat-arrow">Explore →</div>
+      </div>
+
+      <!-- Social Media -->
+      <div class="cat-card">
+        <div class="cat-icon-wrap" style="background:rgba(99,102,241,0.1);">📣</div>
+        <h3>Social Media</h3>
+        <p>18 tools reviewed</p>
+        <div class="cat-arrow">Explore →</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll buttons -->
+  <div class="cats-nav">
+    <button class="cats-btn" id="catsPrev" onclick="scrollCats(-1)">←</button>
+    <button class="cats-btn" id="catsNext" onclick="scrollCats(1)">→</button>
+  </div>
+</section>
+
+<script>
+function scrollCats(dir) {
+  const el = document.getElementById('catsCarousel');
+  const cardW = el.querySelector('.cat-card').offsetWidth + 16;
+  el.scrollBy({ left: dir * cardW * 3, behavior: 'smooth' });
+}
+// Drag to scroll
+(function(){
+  const el = document.getElementById('catsCarousel');
+  let isDown = false, startX, scrollLeft;
+  el.addEventListener('mousedown', e => { isDown = true; startX = e.pageX - el.offsetLeft; scrollLeft = el.scrollLeft; });
+  el.addEventListener('mouseleave', () => isDown = false);
+  el.addEventListener('mouseup', () => isDown = false);
+  el.addEventListener('mousemove', e => {
+    if (!isDown) return; e.preventDefault();
+    const x = e.pageX - el.offsetLeft;
+    el.scrollLeft = scrollLeft - (x - startX) * 1.2;
+  });
+})();
+</script>
+
+<!-- FEATURED TOOLS -->
+<section class="section">
+  <div class="section-header">
+    <h2>Editor's Top Picks <span class="tag">2025</span></h2>
+    <p>Our most recommended tools based on real-world testing.</p>
+  </div>
+  <div class="tools-grid">
+
+    <!-- Webflow -->
+    <div class="tool-card">
+      <div class="tool-card-stripe" style="background:linear-gradient(90deg,#4353FF,#7C85FF);"></div>
+      <span class="tool-editor-badge">⭐ Editor's Pick</span>
+      <div class="tool-card-body">
+        <div class="tool-top">
+          <div class="tool-logo" style="background:#4353FF;color:#fff;">W</div>
+          <div>
+            <div class="tool-name">Webflow</div>
+            <span class="tool-category">Website Builder</span>
+          </div>
+        </div>
+        <div class="rating-row">
+          <div class="score-pill">9.4</div>
+          <div class="stars">★★★★★</div>
+          <div class="reviews-ct">1,240 reviews</div>
+        </div>
+        <p class="tool-desc">The most powerful visual website builder. Perfect for designers who want pixel-perfect control without writing a single line of code.</p>
+        <div class="tool-tags">
+          <span class="tool-tag">No-code</span>
+          <span class="tool-tag">CMS</span>
+          <span class="tool-tag">Animations</span>
+          <span class="tool-tag">SEO tools</span>
+        </div>
+      </div>
+      <div class="tool-footer">
+        <div class="price-wrap">
+          <div class="price-free">Free plan</div>
+          <div class="price">From $14<span>/mo</span></div>
+        </div>
+        <a href="#" class="view-btn">Read Review →</a>
+      </div>
+    </div>
+
+    <!-- Mailchimp -->
+    <div class="tool-card">
+      <div class="tool-card-stripe" style="background:linear-gradient(90deg,#FFD000,#FFE566);"></div>
+      <div class="tool-card-body">
+        <div class="tool-top">
+          <div class="tool-logo" style="background:#FFE01B;color:#000;">M</div>
+          <div>
+            <div class="tool-name">Mailchimp</div>
+            <span class="tool-category">Email Marketing</span>
+          </div>
+        </div>
+        <div class="rating-row">
+          <div class="score-pill">8.7</div>
+          <div class="stars">★★★★☆</div>
+          <div class="reviews-ct">3,560 reviews</div>
+        </div>
+        <p class="tool-desc">The go-to email platform for startups and small businesses. Great automation features and an easy drag-and-drop editor.</p>
+        <div class="tool-tags">
+          <span class="tool-tag">Automation</span>
+          <span class="tool-tag">Templates</span>
+          <span class="tool-tag">Analytics</span>
+          <span class="tool-tag">A/B testing</span>
+        </div>
+      </div>
+      <div class="tool-footer">
+        <div class="price-wrap">
+          <div class="price-free">Free plan</div>
+          <div class="price">From $13<span>/mo</span></div>
+        </div>
+        <a href="#" class="view-btn">Read Review →</a>
+      </div>
+    </div>
+
+    <!-- Shopify -->
+    <div class="tool-card">
+      <div class="tool-card-stripe" style="background:linear-gradient(90deg,#95BF47,#B5DF67);"></div>
+      <span class="tool-editor-badge">🏆 Best eComm</span>
+      <div class="tool-card-body">
+        <div class="tool-top">
+          <div class="tool-logo" style="background:#95BF47;color:#fff;">S</div>
+          <div>
+            <div class="tool-name">Shopify</div>
+            <span class="tool-category">eCommerce</span>
+          </div>
+        </div>
+        <div class="rating-row">
+          <div class="score-pill">9.1</div>
+          <div class="stars">★★★★★</div>
+          <div class="reviews-ct">5,100 reviews</div>
+        </div>
+        <p class="tool-desc">The world's leading eCommerce platform. Handles everything from inventory to payments to shipping with ease.</p>
+        <div class="tool-tags">
+          <span class="tool-tag">Payments</span>
+          <span class="tool-tag">8,000+ apps</span>
+          <span class="tool-tag">Dropshipping</span>
+          <span class="tool-tag">Multi-channel</span>
+        </div>
+      </div>
+      <div class="tool-footer">
+        <div class="price-wrap">
+          <div class="price">From $29<span>/mo</span></div>
+        </div>
+        <a href="#" class="view-btn">Read Review →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section-bg">
+  <div class="section-header">
+    <h2>How JustOneFind Works</h2>
+    <p>From search to decision in minutes — not hours.</p>
+  </div>
+  <div class="how-grid">
+    <div class="how-step"><div class="step-num">1</div><h3>Tell Us What You Need</h3><p>Search by category, use case, or budget to narrow your options instantly.</p></div>
+    <div class="how-step"><div class="step-num">2</div><h3>Read Honest Reviews</h3><p>Every tool is tested hands-on by our experts — no sponsored fluff.</p></div>
+    <div class="how-step"><div class="step-num">3</div><h3>Compare Side by Side</h3><p>Stack features, pricing, and ratings to see the best fit at a glance.</p></div>
+    <div class="how-step"><div class="step-num">4</div><h3>Pick With Confidence</h3><p>Get our expert recommendation and start your free trial in one click.</p></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-strip">
+  <h2>Not Sure Which Tool Is Right for You?</h2>
+  <p>Answer 3 quick questions and we'll hand-pick the best options for your needs.</p>
+  <a href="#" class="cta-btn">Find My Perfect Tool →</a>
+</section>
+
+<footer>
+  <div class="footer-inner">
+
+    <!-- Big wordmark -->
+    <div>
+      <div class="footer-brand-name">justOne<em>Find</em></div>
+    </div>
+
+    <!-- Navigation links -->
+    <div class="footer-links-group">
+      <div class="footer-links-col">
+        <a href="#">About us</a>
+        <a href="#">Contact</a>
+        <a href="#">Our Methodology</a>
+      </div>
+      <div class="footer-links-col">
+        <a href="#">Sponsor Our Newsletter</a>
+        <a href="#">Sitemap</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+
+    <!-- Social icons -->
+    <div class="footer-socials">
+      <!-- Twitter/X -->
+      <a href="#" class="footer-social-icon" aria-label="Twitter">
+        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <!-- Facebook -->
+      <a href="#" class="footer-social-icon" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <!-- YouTube -->
+      <a href="#" class="footer-social-icon" aria-label="YouTube">
+        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+      <!-- RSS -->
+      <a href="#" class="footer-social-icon" aria-label="RSS">
+        <svg viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19.01 7.38 20 6.18 20C4.98 20 4 19.01 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/></svg>
+      </a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 JustOneFind. All rights reserved.</span>
+    <span>Our work is supported by <a href="#">affiliate commissions</a>.</span>
+  </div>
+</footer>
+
+</body>
+</html>
